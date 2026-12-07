@@ -1070,7 +1070,7 @@ a.reset-btn,
 .ph-svc-card:hover { border-color: var(--ph-brass); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,20,.07); }
 .ph-svc-card .ico {
     width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center;
-    background: rgba(33,127,53,.08); color: var(--ph-brass); font-size: 1.15rem; margin-bottom: 1.1rem;
+    background: rgba(237,27,36,.08); color: var(--ph-brass); font-size: 1.15rem; margin-bottom: 1.1rem;
 }
 .ph-svc-card h3 { font-family: var(--ph-display); font-size: 1.32rem; line-height: 1.2; margin: 0 0 .6rem; }
 .ph-svc-card p { color: var(--ph-muted); font-size: .94rem; line-height: 1.6; margin: 0 0 1.2rem; }
@@ -1098,7 +1098,7 @@ a.reset-btn,
 .ph-svc-list li { position: relative; padding-left: 1.55rem; line-height: 1.55; }
 .ph-svc-list li:before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; top: .1rem; color: var(--ph-brass); font-size: .8rem; }
 
-.ph-svc-price { display: inline-flex; align-items: baseline; gap: .55rem; background: rgba(33,127,53,.07); border-left: 3px solid var(--ph-brass); padding: .7rem 1rem; margin: 0 0 1.4rem; }
+.ph-svc-price { display: inline-flex; align-items: baseline; gap: .55rem; background: rgba(237,27,36,.07); border-left: 3px solid var(--ph-brass); padding: .7rem 1rem; margin: 0 0 1.4rem; }
 .ph-svc-price strong { font-family: var(--ph-display); font-size: 1.5rem; color: var(--ph-brass); line-height: 1; }
 .ph-svc-price span { font-size: .78rem; color: var(--ph-muted); }
 
@@ -1114,4 +1114,24 @@ a.reset-btn,
     .ph-svc-grid { grid-template-columns: 1fr; }
     .ph-svc-card { padding: 1.6rem; }
     .ph-svc-feature { padding: 1.6rem; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Container gutters.
+ *
+ * critical.css forces .container to max-width:100% !important with a small
+ * inline padding, while Bootstrap's .row still pulls a negative margin of the
+ * full gutter. The padding is half the gutter, so the row bleeds past the
+ * viewport and the page scrolls sideways. Give the section containers a real
+ * gutter at desktop, which both absorbs the negative margin and leaves the
+ * fixed contact rail a clear strip on the right.
+ * ------------------------------------------------------------------------- */
+@media (min-width: 1200px) {
+    #page-main > .ph-sec > .container { padding-left: 3.5rem; padding-right: 4.5rem; }
+    .ph-footer .container { padding-right: 4.5rem; }
+}
+
+@media (max-width: 767.98px) {
+    #page-main > .ph-sec > .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .ph-footer .container { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
